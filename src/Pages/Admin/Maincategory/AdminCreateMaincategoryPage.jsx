@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AdminSidebar from "../../../Components/Admin/AdminSidebar";
 import { Link, useNavigate } from "react-router-dom";
 import FormValidators from "../../../Validators/FormValidators";
 import ImageValidators from "../../../Validators/ImageValidators";
 
 const AdminCreateMaincategoryPage = () => {
+  let [maincategoryStateData, setMainCategoryStateData] = useState([]);
+
   let [data, setData] = useState({
     name: "",
     pic: "",
@@ -41,6 +43,17 @@ const AdminCreateMaincategoryPage = () => {
     let error = Object.values(errorMessage).find((x) => x !== "");
     if (error) setShow(true);
     else {
+      let item = maincategoryStateData.find(
+        (x) => x.name.toLocaleLowerCase() === data.name.toLocaleLowerCase(),
+      );
+      if (item) {
+        setErrorMessage({
+          ...errorMessage,
+          name: "Maincategory With This Name Already Exist",
+        });
+        setShow(true);
+        return;
+      }
       let response = await fetch(
         `${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`,
         {
@@ -56,6 +69,23 @@ const AdminCreateMaincategoryPage = () => {
       navigate("/admin/maincategory");
     }
   }
+
+  useEffect(() => {
+    (async () => {
+      let response = await fetch(
+        `${import.meta.env.VITE_APP_BACKEND_SERVER}/maincategory`,
+        {
+          method: "GET",
+          headers: {
+            "content-type": "application/json",
+            //"authorization":"Your Auth Key"
+          },
+        },
+      );
+      response = await response.json();
+      setMainCategoryStateData(response);
+    })();
+  }, []);
 
   return (
     <>

@@ -244,7 +244,7 @@ const Testimonial = () => {
                     />
                   </div>
                   <div className="testimonial-info-details">
-                    <h5 className="testimonial-name">Stefhen Hoking</h5>
+                    <h5 className="testimonial-name">Harry Potter</h5>
                     <p className="testimonial-title">
                       HR of <span className="title-inner">Desgin360</span>
                     </p>
